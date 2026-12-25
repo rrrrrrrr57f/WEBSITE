@@ -1,0 +1,13 @@
+-- Local copy of migrations applied to Supabase project dashboard-produksi (fafmputokbikatqztfbs):
+-- 1. init_profiles_and_rls
+-- 2. master_and_production_tables
+-- 3. consolidate_profiles_update_policy
+--
+-- Schema summary:
+-- - private.is_admin(), private.is_active_user(), private.set_updated_at(), private.handle_new_user(), private.sync_operator_directory(), private.protect_profile_fields(), private.protect_production_record()
+-- - public.profiles (RLS: select self or admin; update self active or admin with field protection trigger)
+-- - public.operator_directory (RLS: select active users; display_name only, no emails)
+-- - public.products (RLS: select active users; insert/update/delete admin only)
+-- - public.machines (RLS: select active users; insert/update/delete admin only)
+-- - public.shifts (RLS: select active users; insert/update/delete admin only)
+-- - public.production_records (RLS: select active users; insert own active; update/delete own or admin; numeric >= 0 checks; FK on delete restrict)
